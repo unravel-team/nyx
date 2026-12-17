@@ -9,6 +9,8 @@
 Nyx blacks out the apps and sites you choose whenever something is capturing your screen.<br>
 You keep using them normally — viewers see a placeholder.
 
+Blocks OpenAI's [Skydive](https://openai.com/index/meet-skydive/) out of the box. Skydive watches your desktop as a live video, so it sees Nyx's cover, not your private apps.
+
 One codebase for macOS, Windows and Linux, built with Tauri.
 
 </div>
