@@ -21,6 +21,7 @@ log = "0.4"
 percent-encoding = "2"
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-autostart = "2"
+tauri-plugin-aptabase = "1"
 
 [profile.release]
 codegen-units = 1

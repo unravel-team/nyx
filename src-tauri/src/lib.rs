@@ -91,6 +91,18 @@ fn spawn_updater(app: AppHandle) {
     });
 }
 
+// Anonymous launch and heartbeat pings, so active installs can be counted. No properties are sent.
+fn spawn_pings(app: AppHandle) {
+    use tauri_plugin_aptabase::EventTracker;
+    std::thread::spawn(move || {
+        let _ = app.track_event("app_started", None);
+        loop {
+            std::thread::sleep(std::time::Duration::from_secs(6 * 60 * 60));
+            let _ = app.track_event("app_heartbeat", None);
+        }
+    });
+}
+
 #[cfg_attr(target_os = "linux", allow(dead_code))]
 fn permission_lost() {
     log::error!("screen recording permission lost");
@@ -110,6 +122,8 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(hotkey.build())
         .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, None))
+        // Set at build time (see build.rs). Without a key the plugin sends nothing.
+        .plugin(tauri_plugin_aptabase::Builder::new(option_env!("APTABASE_KEY").unwrap_or("")).build())
         .register_asynchronous_uri_scheme_protocol("icon", |_, request, responder| commands::icon(request, responder))
         .invoke_handler(tauri::generate_handler![
             commands::snapshot,
@@ -139,6 +153,7 @@ pub fn run() {
             let granted = platform::has_screen_permission() && platform::has_accessibility_permission();
             let needs_user = !granted || list.load_failed || list.apps.is_empty();
             engine::start(app.handle().clone(), list);
+            spawn_pings(app.handle().clone());
             #[cfg(target_os = "macos")]
             if !cfg!(debug_assertions) {
                 spawn_updater(app.handle().clone());
