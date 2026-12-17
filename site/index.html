@@ -17,15 +17,32 @@
   .muted { color: var(--muted); }
   .gh { position: fixed; top: 20px; right: 24px; color: var(--muted); }
   .gh:hover { color: var(--text); }
-  header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+  .hero { --w: min(150svh, 85vw); position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .owl { position: absolute; width: var(--w); left: calc(var(--w) * -0.25); top: calc(100% - var(--w) * 0.72); pointer-events: none; }
+  .pitch { position: relative; margin-left: calc(var(--w) * 0.7 + 3vw); padding: 96px 5vw 96px 0; max-width: 620px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero h1 { font-weight: 500; font-size: clamp(40px, 4.6vw, 72px); line-height: 1.05; letter-spacing: -0.03em; }
+  .hero .lede { font-size: clamp(16px, 1.4vw, 20px); text-wrap: balance; }
+  .skydive { margin-top: 8px; font-size: 13px; color: var(--muted); text-wrap: balance; }
+  .skydive a { color: var(--text); }
+  .name { display: flex; gap: 12px; align-items: baseline; font-size: 32px; font-weight: 500; line-height: 1; }
+  .name a { color: var(--muted); font-weight: 400; font-size: 15px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .owl { animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .pitch { animation: fade 0.8s 0.35s ease both; }
+  }
+  @keyframes rise { from { transform: translateY(12%); opacity: 0; } }
+  @keyframes fade { from { opacity: 0; } }
+  @media (max-width: 860px) {
+    .hero { --w: 120vw; flex-direction: column; align-items: stretch; min-height: 0; }
+    .owl { position: relative; display: block; left: -10vw; top: 0; margin: 40px 0 calc(var(--w) * -0.48); }
+    .pitch { margin: 0; padding: 12px 24px 24px; background: var(--bg); }
+  }
   .logo { height: 88px; border-radius: 17% / 14.2%; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18); }
-  h1 { font-size: 34px; font-weight: 500; }
-  .lede { font-size: 17px; }
   .get { display: inline-block; margin-top: 8px; padding: 10px 18px; border-radius: 8px; background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none; }
   .small { font-size: 12px; }
   section { margin-top: 88px; }
   #how { margin-top: 48px; }
-  h2 { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 18px; }
+  h2 { font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 20px; }
   p + p { margin-top: 14px; }
   ul { padding-left: 1.2em; }
   li + li { margin-top: 8px; }
@@ -63,7 +80,49 @@
   .steps .on button { color: var(--text); }
   .steps span { display: inline-block; width: 2.2em; }
   @media (max-width: 600px) { .screens { flex-direction: column; } .link { display: none; } }
-  .latest { margin: -14px 0 -6px; }
+  .lead { max-width: 56ch; margin-bottom: 28px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { display: grid; grid-template-rows: auto 1fr auto; padding: 24px 24px 0; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); overflow: hidden; }
+  .card h3 { font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .card p { margin-top: 8px; font-size: 13px; line-height: 1.6; color: rgb(232 232 232 / 0.84); }
+  .pane { position: relative; height: 148px; margin: 24px 0 0; padding: 0; list-style: none; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: #1d2026; overflow: hidden; clip-path: inset(0 round 10px 10px 0 0); }
+  .apps { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .apps span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .apps img { width: 24px; height: 24px; object-fit: contain; }
+  .apps .ink { filter: invert(1); }
+  .rules { font-size: 12px; padding-top: 8px; }
+  .rules li { display: flex; justify-content: space-between; padding: 10px 16px; margin: 0; }
+  .rules li + li { border-top: 1px solid var(--line); }
+  .rules span { color: var(--muted); }
+  .rules .hit { color: var(--amber); }
+  .rules .hit::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+  .press { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .keys { display: flex; gap: 8px; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; color: inherit; border-radius: 12px; }
+  .keys:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+  .keys kbd { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; font-size: 18px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(#262930, #1f2228); box-shadow: 0 3px 0 #0b0c0e; transition: transform 0.08s ease-out, box-shadow 0.08s ease-out; }
+  .keys.down kbd { transform: translateY(3px); box-shadow: 0 0 0 #0b0c0e; }
+  .press output { font-size: 12px; color: var(--muted); }
+  .menubar { font-size: 11px; }
+  .strip { display: flex; justify-content: flex-end; align-items: center; gap: 16px; height: 28px; padding: 0 14px; background: rgb(255 255 255 / 0.06); color: var(--muted); }
+  .strip img { width: 16px; height: 16px; filter: invert(1); }
+  .menu { position: absolute; top: 32px; right: 56px; width: 184px; margin: 0; padding: 4px; list-style: none; border-radius: 8px; border: 1px solid var(--line); background: #25282f; box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); }
+  .menu li { display: flex; justify-content: space-between; padding: 3px 8px 3px 20px; margin: 0; border-radius: 4px; }
+  .menu li:first-child { background: rgb(255 255 255 / 0.08); }
+  .menu .on { position: relative; }
+  .menu .on::before { content: "✓"; position: absolute; left: 6px; }
+  .menu .sep { height: 1px; padding: 0; margin: 4px 8px; background: var(--line); }
+  .menu span { color: var(--muted); }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  @media (hover: hover) and (min-width: 760px) {
+    .cards { display: block; position: relative; height: 380px; }
+    .card { --r: calc(var(--i) * 3.5deg - 5deg); position: absolute; top: 24px; left: 0; width: 300px; height: 332px; z-index: calc(4 - var(--i)); transform-origin: 50% 120%; transform: translateX(calc(106px + var(--i) * 40px)) rotate(var(--r)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), -12px 8px 32px rgb(0 0 0 / 0.45); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cards:hover .card, .cards:focus-within .card { transform: translateX(calc(var(--i) * 110.67px)) rotate(calc(var(--r) * 0.25)); }
+    .cards .card:hover, .cards .card:focus-within { z-index: 5; transform: translateX(calc(var(--i) * 110.67px)) translateY(-20px); }
+    .card > * { transition: opacity 0.4s; }
+    .card:not(.top) > * { opacity: 0.25; }
+    .cards:hover .card > *, .cards:focus-within .card > * { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card, .card > * { transition: none; } }
   .tabs { display: flex; gap: 18px; margin-bottom: 18px; }
   .tabs button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0 0 4px; border-bottom: 1.5px solid transparent; cursor: pointer; }
   .tabs .on { color: var(--text); border-color: var(--text); }
@@ -84,8 +143,9 @@
   [data-panel] .get { display: block; width: fit-content; margin-top: 14px; }
   @media (max-width: 600px) { .door { flex-direction: column; align-items: stretch; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  .index { position: fixed; top: 50%; left: max(24px, calc(50% - 740px)); transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-  .index a { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; transform-origin: left center; transition: color 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  body:not(.past) .index { opacity: 0; visibility: hidden; }
+  .index { transition: opacity 0.4s, visibility 0.4s; position: fixed; top: 50%; left: max(24px, calc(50% - 740px)); transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .index a { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); text-decoration: none; transform-origin: left center; transition: color 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .index a::after { content: ""; width: 18px; border-top: 1px solid currentColor; opacity: 0.6; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .index a:hover { color: var(--text); }
   .index .on { color: var(--text); transform: scale(1.2); }
@@ -97,24 +157,26 @@
 </head>
 <body>
 <nav class="index">
-  <a href="#how">HOW IT WORKS</a>
-  <a href="#why">WHY WE MADE IT</a>
-  <a href="#features">FEATURE SHOWCASE</a>
-  <a href="#install">INSTALL</a>
+  <a href="#how">How it works</a>
+  <a href="#why">Why we made it</a>
+  <a href="#features">Features</a>
+  <a href="#install">Install</a>
 </nav>
 <a class="gh" href="https://github.com/unravel-team/nyx" aria-label="Nyx on GitHub"><svg width="30" height="30" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+<header class="hero">
+  <img class="owl" src="owl-line.png" alt="">
+  <div class="pitch">
+    <p class="name">Nyx <span class="latest" hidden><a></a></span></p>
+    <h1>Privacy is your right</h1>
+    <p class="lede">Share your screen, not everything on it</p>
+    <a class="get" href="#install">Install Nyx</a>
+    <p class="skydive">Even with OpenAI's <a href="https://openai.com/index/meet-skydive/">Skydive</a>. It sees the owl, not your apps.</p>
+  </div>
+</header>
 <main>
-  <header>
-    <img class="logo" src="logo.png" alt="">
-    <h1>Nyx</h1>
-    <p class="muted small latest" hidden><a></a></p>
-    <p class="lede">Share your screen, not everything on it.</p>
-    <p class="muted small">Even with OpenAI's <a href="https://openai.com/index/meet-skydive/">Skydive</a>. It sees the owl, not your apps.</p>
-    <a class="get" href="#install">Install Now</a>
-  </header>
 
   <section id="how">
-    <h2>HOW IT WORKS</h2>
+    <h2>How it works</h2>
     <div class="show" data-step="0">
       <div class="screens">
         <figure class="you">
@@ -144,25 +206,59 @@
   </section>
 
   <section id="why">
-    <h2>WHY WE MADE IT</h2>
+    <h2>Why we made it</h2>
     <p>Every time we wanted to share our screen in a call, we kept doing the same thing manually: minimize unwanted windows, close some tabs we don't want to be seen. Or if we are sharing a single window and wanted to show something else, manually switch and keep asking people to confirm.</p>
     <p>Ugh, all this was too tiring. So we built the thing we wanted. Tell Nyx which apps and sites are private once, and forget about it. When you share your screen, those windows turn black for everyone watching while you still see them and use them normally.</p>
   </section>
 
   <section id="features">
-    <h2>FEATURE SHOWCASE</h2>
-    <ul>
-      <li>Works with Zoom, Meet, Teams, OpenAI's Skydive... anything capturing your screen.</li>
-      <li>Websites too: list <code>youtube.com</code> and only that tab gets covered.</li>
-      <li>Lives in your menu bar as an owl. Check your right side tray icons :)</li>
-      <li>Press <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>L</kbd> to hide/unhide that app instantly.</li>
-      <li>Updates are installed automatically on restart or after 6 hours of release.</li>
-      <li>Nothing on your screen is recorded or uploaded.</li>
-    </ul>
+    <h2>Features</h2>
+    <p class="lead">Nothing on your screen is recorded or uploaded. Nyx draws a cover over the apps and sites you pick, and only while your screen is captured.</p>
+    <div class="cards">
+      <article class="card top" style="--i: 0">
+        <h3>Works with every call app</h3>
+        <p>Zoom, Meet, Teams and OpenAI's Skydive. Whatever captures your screen, Nyx covers.</p>
+        <div class="pane apps">
+          <span><img src="icons/zoom.svg" alt="Zoom"></span>
+          <span><img src="icons/google-meet.svg" alt="Google Meet"></span>
+          <span><img src="icons/teams.svg" alt="Microsoft Teams"></span>
+          <span><img class="ink" src="icons/openai.svg" alt="OpenAI"></span>
+        </div>
+      </article>
+      <article class="card" style="--i: 1">
+        <h3>Sites as well as apps</h3>
+        <p>List <code>youtube.com</code> and Nyx covers the browser only while that site is your front tab.</p>
+        <ul class="pane rules">
+          <li>youtube.com<span class="hit">covered</span></li>
+          <li>m.youtube.com<span class="hit">covered</span></li>
+          <li>notyoutube.com<span>visible</span></li>
+        </ul>
+      </article>
+      <article class="card" style="--i: 2">
+        <h3>One key to protect an app</h3>
+        <p>Press ⌃⇧L in any app to add it to your list. Press it again to take it off.</p>
+        <div class="pane press">
+          <button class="keys" aria-label="Press Control Shift L"><kbd>⌃</kbd><kbd>⇧</kbd><kbd>L</kbd></button>
+          <output>WhatsApp is in front</output>
+        </div>
+      </article>
+      <article class="card" style="--i: 3">
+        <h3>Lives in your menu bar</h3>
+        <p>An owl at the right end of the menu bar. Updates install on their own.</p>
+        <div class="pane menubar" aria-hidden="true">
+          <div class="strip"><img src="tray-owl.png" alt=""><span>Thu 9:41</span></div>
+          <ul class="menu">
+            <li>Protect WhatsApp</li><li class="sep"></li>
+            <li class="on">Protection: On</li><li>Open Dashboard</li><li class="sep"></li>
+            <li>Launch at Login</li><li>Quit Nyx<span>⌘Q</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section id="install">
-    <h2>INSTALL</h2>
+    <h2>Install</h2>
     <div class="tabs"><button data-os="mac">macOS</button><button data-os="win">Windows</button><button data-os="linux">Linux</button></div>
     <div data-panel="mac">
       <p>CLI method: Paste this command on your terminal</p>
@@ -221,6 +317,7 @@
   const marks = [...document.querySelectorAll(".index a")];
   const parts = marks.map((a) => document.querySelector(a.getAttribute("href")));
   const mark = () => {
+    document.body.classList.toggle("past", scrollY > innerHeight * 0.5);
     const bottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     const i = bottom ? parts.length - 1 : parts.findLastIndex((p) => p.getBoundingClientRect().top <= innerHeight * 0.4);
     marks.forEach((a, j) => a.classList.toggle("on", j === Math.max(i, 0)));
@@ -236,6 +333,29 @@
       latest.hidden = false;
     })
     .catch(() => {});
+  const keys = document.querySelector(".keys"), said = document.querySelector(".press output");
+  let added = false;
+  const press = () => {
+    added = !added;
+    said.textContent = added ? "WhatsApp added to Nyx" : "WhatsApp taken off";
+    keys.classList.add("down");
+    setTimeout(() => keys.classList.remove("down"), 140);
+  };
+  keys.addEventListener("click", press);
+  addEventListener("keydown", (e) => { if (e.ctrlKey && e.shiftKey && e.code === "KeyL") { e.preventDefault(); press(); } });
+  const deck = document.querySelector(".cards"), cards = [...deck.children];
+  const stacked = matchMedia("(hover: hover) and (min-width: 760px)"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  let turn = 0, left = 0;
+  deck.addEventListener("mouseleave", () => (left = Date.now()));
+  setInterval(() => {
+    if (!stacked.matches || still.matches || deck.matches(":hover, :focus-within") || Date.now() - left < 3000) return;
+    turn++;
+    cards.forEach((card, i) => {
+      const at = (i - (turn % 4) + 4) % 4;
+      card.style.setProperty("--i", at);
+      card.classList.toggle("top", at === 0);
+    });
+  }, 3000);
   const copy = document.querySelector(".cmd button");
   copy.addEventListener("click", () => navigator.clipboard.writeText(copy.previousElementSibling.textContent).then(() => (copy.textContent = "copied")));
 </script>
