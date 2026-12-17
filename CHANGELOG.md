@@ -2,6 +2,10 @@
 
 All notable changes to Nyx are recorded here.
 
+## [1.0.0] - 2026-12-17
+
+- v1.0 release.
+
 ## [0.1.7] - 2026-11-27
 
 ### Changed
