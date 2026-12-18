@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Share your screen, not everything on it</title>
-<meta name="description" content="Nyx covers the apps you choose with a black placeholder whenever your screen is being shared. You keep using them; nobody else sees them.">
+<title>Hide your windows from Skydive!</title>
+<meta name="description" content="Nyx hides the apps and sites you choose from Skydive and from screen shares in Meet, Teams and Zoom. You keep using them, and nobody else sees them.">
 <link rel="icon" href="logo.png">
 <style>
   @font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-Regular.woff2") format("woff2"); font-weight: 400; }
   @font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-Medium.woff2") format("woff2"); font-weight: 500; }
-  :root { --bg: #0e0f12; --panel: #16181d; --text: #e8e8e8; --muted: #8a8f98; --line: rgb(255 255 255 / 0.09); --control: rgb(255 255 255 / 0.07); --amber: #f5a623; }
+  :root { --bg: #0e0f12; --panel: #16181d; --text: #e8e8e8; --muted: #8a8f98; --line: rgb(255 255 255 / 0.09); --control: rgb(255 255 255 / 0.07); --amber: #f5a623; --red: #ff6b6b; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--bg); color: var(--text); font: 400 15px/1.7 "JetBrains Mono", ui-monospace, monospace; }
   main { zoom: 1.15; max-width: 680px; margin: 0 auto; padding: 72px 24px 48px; }
   a { color: inherit; }
   .muted { color: var(--muted); }
+  .warn { color: var(--red); }
   .gh { position: fixed; top: 20px; right: 24px; color: var(--muted); }
   .gh:hover { color: var(--text); }
   .hero { --w: min(150svh, 85vw); position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; }
@@ -265,7 +266,7 @@
       <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/unravel-team/nyx/main/install.sh | bash</code><button>copy</button></div>
       <p>DMG method: Grab the dmg below and drag Nyx into Applications.</p>
       <a class="get" href="https://github.com/unravel-team/nyx/releases/latest/download/Nyx.dmg">Download for Mac</a>
-      <p>Please note that this will trigger the Mac's Gatekeeper which stops the owl from running on your machine</p>
+      <p class="warn">Please note that using the dmg will trigger the Mac's Gatekeeper which stops the owl from running on your machine</p>
       <div class="door">
         <div class="win alert"><b>“Nyx” Not Opened</b><p class="muted">Apple could not verify “Nyx” is free of malware.</p><span>Done</span></div>
         <ol class="trail">
