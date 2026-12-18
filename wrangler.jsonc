@@ -1,0 +1,6 @@
+{
+  // The public site is the static site/ folder; the SvelteKit build is the Tauri app UI and is blank outside Tauri.
+  "name": "nyx",
+  "compatibility_date": "2026-12-16",
+  "assets": { "directory": "./site" }
+}
